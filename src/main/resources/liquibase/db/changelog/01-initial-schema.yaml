@@ -1,0 +1,145 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_users_table
+      author: developer
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: email
+                  type: VARCHAR(150)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: password
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: VARCHAR(30)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: create_students_table
+      author: developer
+      changes:
+        - createTable:
+            tableName: students
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    unique: true
+                    foreignKeyName: fk_student_user
+                    references: users(id)
+              - column:
+                  name: full_name
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: student_group
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: record_book_number
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+
+  - changeSet:
+      id: create_subjects_table
+      author: developer
+      changes:
+        - createTable:
+            tableName: subjects
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: semester
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: credits
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: teacher_name
+                  type: VARCHAR(200)
+
+  - changeSet:
+      id: create_grades_table
+      author: developer
+      changes:
+        - createTable:
+            tableName: grades
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: student_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_grade_student
+                    references: students(id)
+              - column:
+                  name: subject_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_grade_subject
+                    references: subjects(id)
+              - column:
+                  name: grade_value
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ects_grade
+                  type: VARCHAR(5)
+              - column:
+                  name: graded_at
+                  type: DATE
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: CURRENT_DATE
+              - column:
+                  name: comment
+                  type: VARCHAR(500)
